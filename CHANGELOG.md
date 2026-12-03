@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.0](https://github.com/microlinkhq/keyhq/compare/v2.2.14...v2.3.0) (2026-12-03)
+
+### Features
+
+* **memoize:** share a pending run only within one `pendingGroup` ([#298](https://github.com/microlinkhq/keyhq/issues/298)) ([a28387c](https://github.com/microlinkhq/keyhq/commit/a28387cda56d33279a78c3125e2323a61bc83786))
+
 ## [2.2.14](https://github.com/microlinkhq/keyhq/compare/v2.2.13...v2.2.14) (2026-11-27)
 
 **Note:** Version bump only for package @keyvhq/monorepo
