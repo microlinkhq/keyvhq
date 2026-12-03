@@ -6,6 +6,9 @@ const mimicFn = require('mimic-fn')
 
 const identity = value => value
 
+const groupedPendingKey = (key, forceExpiration, group) =>
+  JSON.stringify([String(key), forceExpiration === true, typeof group, String(group)])
+
 function memoize (
   fn,
   keyvOptions,
@@ -60,7 +63,7 @@ function memoize (
     const pendingKey =
       pendingGroup === undefined
         ? `${key}:${forceExpiration === true}`
-        : JSON.stringify([String(key), forceExpiration === true, pendingGroup(...args)])
+        : groupedPendingKey(key, forceExpiration, pendingGroup(...args))
 
     if (pending[pendingKey] !== undefined) return pending[pendingKey]
 

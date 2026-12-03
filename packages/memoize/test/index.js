@@ -513,11 +513,22 @@ test('should keep `pendingGroup` values and keys apart in the pending run', asyn
     memoized({ key: 'k', group: 30 }),
     memoized({ key: 'k', group: '30' }),
     memoized({ key: 'a', group: 'b:false:c' }),
-    memoized({ key: 'a:false:b', group: 'c' })
+    memoized({ key: 'a:false:b', group: 'c' }),
+    memoized({ key: 'k', group: Infinity }),
+    memoized({ key: 'k', group: -Infinity }),
+    memoized({ key: 'k', group: NaN })
   ]
   await setTimeout(10)
 
-  t.is(runs.length, 4)
+  t.is(runs.length, 7)
   runs.forEach(({ key, group, defer }) => defer.resolve(`${key}|${group}`))
-  t.deepEqual(await Promise.all(calls), ['k|30', 'k|30', 'a|b:false:c', 'a:false:b|c'])
+  t.deepEqual(await Promise.all(calls), [
+    'k|30',
+    'k|30',
+    'a|b:false:c',
+    'a:false:b|c',
+    'k|Infinity',
+    'k|-Infinity',
+    'k|NaN'
+  ])
 })
