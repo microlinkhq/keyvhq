@@ -34,7 +34,7 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          version: 12.26.0
       - name: Install head
         working-directory: head
         run: pnpm install

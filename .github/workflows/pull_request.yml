@@ -47,7 +47,7 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          version: 12.26.0
       - name: Install
         run: pnpm install
       - name: Start Redis

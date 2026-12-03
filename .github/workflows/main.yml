@@ -33,7 +33,7 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          version: 12.26.0
       - name: Install
         run: pnpm install
       - name: Contributors
@@ -68,7 +68,7 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          version: 12.26.0
       - name: Install
         run: pnpm install
       - name: Lint
@@ -95,7 +95,7 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          version: 12.26.0
       - name: Install
         run: pnpm install
       - name: Start Redis
@@ -162,7 +162,7 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          version: 12.26.0
       - name: Install
         run: pnpm install
       - name: Sync master
