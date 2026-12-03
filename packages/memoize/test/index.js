@@ -453,3 +453,46 @@ test('should serve stale result when refresh throws synchronously', async t => {
   await setTimeout(20)
   t.is(info.staleError.message, 'NOPE')
 })
+
+test('should share a pending run only within the same `pendingGroup`', async t => {
+  const runs = []
+  const fn = ({ group }) => {
+    const defer = deferred()
+    runs.push({ group, defer })
+    return defer.promise
+  }
+  const memoized = memoize(fn, undefined, {
+    key: ({ key }) => key,
+    pendingGroup: ({ group }) => group
+  })
+
+  const short = [memoized({ key: 'k', group: 30 }), memoized({ key: 'k', group: 30 })]
+  const long = memoized({ key: 'k', group: 90 })
+  await setTimeout(10)
+
+  t.deepEqual(runs.map(({ group }) => group), [30, 90])
+
+  runs[0].defer.reject(new Error('short run failed'))
+  runs[1].defer.resolve('long')
+
+  const [shortResults, longResult] = await Promise.all([
+    Promise.allSettled(short),
+    long
+  ])
+  t.deepEqual(shortResults.map(({ status }) => status), ['rejected', 'rejected'])
+  t.is(longResult, 'long')
+})
+
+test('should read and write one cached copy for every `pendingGroup`', async t => {
+  let called = 0
+  const memoized = memoize(
+    async () => ++called,
+    undefined,
+    { key: ({ key }) => key, pendingGroup: ({ group }) => group }
+  )
+
+  t.is(await memoized({ key: 'k', group: 30 }), 1)
+  t.is(await memoized({ key: 'k', group: 90 }), 1)
+  t.is(await memoized.keyv.get('k'), 1)
+  t.is(called, 1)
+})

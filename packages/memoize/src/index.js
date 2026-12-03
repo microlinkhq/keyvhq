@@ -12,6 +12,7 @@ function memoize (
   {
     key: getKey = identity,
     objectMode = false,
+    pendingGroup,
     staleTtl: rawStaleTtl,
     ttl: rawTtl,
     value: getValue = identity
@@ -56,7 +57,10 @@ function memoize (
   function memoized (...args) {
     const rawKey = getKey(...args)
     const [key, forceExpiration] = Array.isArray(rawKey) ? rawKey : [rawKey]
-    const pendingKey = `${key}:${forceExpiration === true}`
+    const pendingKey =
+      pendingGroup === undefined
+        ? `${key}:${forceExpiration === true}`
+        : `${key}:${forceExpiration === true}:${pendingGroup(...args)}`
 
     if (pending[pendingKey] !== undefined) return pending[pendingKey]
 

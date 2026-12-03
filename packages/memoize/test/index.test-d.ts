@@ -57,5 +57,14 @@ expectType<Promise<number | [number, memoize.Info]>>(
 const fetchUrl = async (url: string, opts?: { retry: number }): Promise<number> => url.length + (opts?.retry ?? 0)
 expectType<Promise<number>>(memoize(fetchUrl, undefined, { key: url => url })('x', { retry: 1 }))
 
+memoize(asyncSum, undefined, {
+  pendingGroup: (a, b) => {
+    expectType<number>(a)
+    expectType<number>(b)
+    return b
+  }
+})
+expectError(memoize(asyncSum, undefined, { pendingGroup: () => true }))
+
 expectError(memoize(asyncSum, undefined, { staleTtl: true }))
 expectType<Promise<number>>(memoize(asyncSum, undefined, { ttl: sum => sum > 0 ? 1000 : undefined })(1, 2))

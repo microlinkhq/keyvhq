@@ -9,6 +9,7 @@ declare namespace memoize {
   > {
     key?: (...args: Args & {}) => any
     objectMode?: ObjectMode
+    pendingGroup?: (...args: Args & {}) => string | number
     staleTtl?: number | ((value: Result) => number | boolean)
     ttl?: number | ((value: Result) => number | undefined)
     value?: (value: RawResult) => Result | Promise<Result>

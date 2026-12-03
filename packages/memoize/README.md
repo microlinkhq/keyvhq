@@ -157,6 +157,26 @@ console.log(info)
 // }
 ```
 
+##### pendingGroup
+
+Type: `Function`<br/>
+Default: `undefined`
+
+Calls for the same key share one pending run. When `pendingGroup` is set, they share it only when it returns the same value for them too. The value is not part of the key, so every group reads and writes the same cached copy.
+
+Use it when a call can finish a run that another call cannot, such as a longer time limit:
+
+```js
+const memoized = memoize(render, keyv, {
+  key: ({ url }) => url,
+  pendingGroup: ({ timeout }) => timeout
+})
+
+memoized({ url, timeout: 30000 })
+memoized({ url, timeout: 90000 })
+// two runs, one cached copy
+```
+
 ##### staleTtl
 
 Type: `Number` or `Function`<br/>
