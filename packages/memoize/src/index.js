@@ -60,7 +60,7 @@ function memoize (
     const pendingKey =
       pendingGroup === undefined
         ? `${key}:${forceExpiration === true}`
-        : `${key}:${forceExpiration === true}:${pendingGroup(...args)}`
+        : JSON.stringify([String(key), forceExpiration === true, pendingGroup(...args)])
 
     if (pending[pendingKey] !== undefined) return pending[pendingKey]
 
