@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.1](https://github.com/microlinkhq/keyv/compare/v2.3.0...v2.3.1) (2026-12-06)
+
+**Note:** Version bump only for package @keyvhq/mysql
+
 ## [2.2.12](https://github.com/microlinkhq/keyv/compare/v2.2.11...v2.2.12) (2026-10-28)
 
 ### Bug Fixes
