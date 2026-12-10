@@ -3,6 +3,16 @@
 const debug = require('debug-logfmt')('keyv-offline')
 const { serializeError } = require('serialize-error')
 
+const UNSERIALIZABLE = { message: 'the error could not be serialized' }
+
+const serializeSafely = error => {
+  try {
+    return serializeError(error)
+  } catch {
+    return UNSERIALIZABLE
+  }
+}
+
 function KeyvOffline (keyv) {
   if (!(this instanceof KeyvOffline)) return new KeyvOffline(keyv)
 
@@ -15,7 +25,7 @@ function KeyvOffline (keyv) {
               const result = await keyv.get(...args)
               return result
             } catch (error) {
-              debug('get', serializeError(error))
+              debug('get', serializeSafely(error))
               return undefined
             }
           }
@@ -25,7 +35,7 @@ function KeyvOffline (keyv) {
               const result = await keyv.set(...args)
               return result
             } catch (error) {
-              debug('set', serializeError(error))
+              debug('set', serializeSafely(error))
               return false
             }
           }
