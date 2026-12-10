@@ -32,7 +32,7 @@
   ],
   "dependencies": {
     "debug-logfmt": "~1.4.7",
-    "serialize-error": "~8.1.0"
+    "serialize-error": "~13.1.0"
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "latest",
@@ -42,7 +42,7 @@
     "keyv-s3": "latest"
   },
   "engines": {
-    "node": ">= 20"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "files": [
     "src"
