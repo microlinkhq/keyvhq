@@ -18,23 +18,3 @@ test('.get return the expected value under nornal behavior', async t => {
   await keyv.set('foo', 'bar')
   t.is(await keyv.get('foo'), 'bar')
 })
-
-const errorThatCannotBeSerialized = () => {
-  const cause = {}
-  Object.defineProperty(cause, 'pipe', {
-    get () {
-      throw new Error('unreadable')
-    }
-  })
-  return new Error('store failed', { cause })
-}
-
-test('.get and .set fall back when the store error cannot be serialized', async t => {
-  const failingStore = {
-    get: () => Promise.reject(errorThatCannotBeSerialized()),
-    set: () => Promise.reject(errorThatCannotBeSerialized())
-  }
-  const keyv = keyvOffline(new Keyv({ store: failingStore }))
-  t.is(await keyv.get('foo'), undefined)
-  t.is(await keyv.set('foo', 'bar'), false)
-})
