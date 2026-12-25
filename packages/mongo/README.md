@@ -10,6 +10,16 @@ Uses TTL indexes to automatically remove expired documents. However [MongoDB doe
 npm install --save @keyvhq/core @keyvhq/mongo
 ```
 
+## Requirements
+
+This adapter ships the [MongoDB Node.js driver 8](https://github.com/mongodb/node-mongodb-native/releases/tag/v8.0.0), which requires Node.js 22.24.0 or later. On an older Node.js, stay on `@keyvhq/mongo@~2.2`.
+
+Upgrading from 2.2:
+
+- Remove `useNewUrlParser` and `useUnifiedTopology` if you pass them: the driver now throws on both.
+- Any other option is handed to [`MongoClient`](https://mongodb.github.io/node-mongodb-native/8.0/interfaces/MongoClientOptions.html), so check yours against the driver release notes.
+- The stored documents and indexes are unchanged, so an existing collection needs no migration.
+
 ## Usage
 
 > **NOTE**: The mongo uses `url` instead of `uri` to provide the connection string details.
@@ -32,6 +42,19 @@ const Keyv = require('@keyvhq/core')
 const keyv = new Keyv({
   store: new KeyvMongo('mongodb://user:pass@localhost:27017/dbname', {
     collection: 'cache'
+  })
+})
+```
+
+You can select the database with the `db` option, which takes precedence over the one in the connection string:
+
+```js
+const KeyvMongo = require('@keyvhq/mongo')
+const Keyv = require('@keyvhq/core')
+
+const keyv = new Keyv({
+  store: new KeyvMongo('mongodb://user:pass@localhost:27017', {
+    db: 'dbname'
   })
 })
 ```

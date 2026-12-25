@@ -17,6 +17,7 @@ declare class KeyvMongo<TValue> implements Store<TValue> {
 declare namespace KeyvMongo {
   interface Options extends MongoClientOptions {
     uri?: string | undefined
+    db?: string | undefined
     collection?: string | undefined
   }
 }

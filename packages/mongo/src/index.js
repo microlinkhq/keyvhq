@@ -1,9 +1,8 @@
 'use strict'
 
 const mongodb = require('mongodb')
-const pify = require('pify')
 
-const keyvMongoKeys = ['url', 'collection']
+const keyvMongoKeys = ['url', 'uri', 'db', 'collection']
 
 class KeyvMongo {
   constructor (url, options) {
@@ -19,9 +18,7 @@ class KeyvMongo {
     this.options = Object.assign(
       {
         url: 'mongodb://127.0.0.1:27017',
-        collection: 'keyv',
-        useNewUrlParser: true,
-        useUnifiedTopology: true
+        collection: 'keyv'
       },
       url,
       options
@@ -53,15 +50,6 @@ class KeyvMongo {
           background: true
         }
       )
-      for (const method of [
-        'updateOne',
-        'findOne',
-        'deleteOne',
-        'deleteMany'
-      ]) {
-        this.store[method] = pify(this.store[method].bind(this.store))
-      }
-
       return this.store
     })
   }
