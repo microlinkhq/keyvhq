@@ -4,6 +4,9 @@ const mongodb = require('mongodb')
 
 const keyvMongoKeys = ['url', 'uri', 'db', 'collection']
 
+const withUrl = options =>
+  options?.uri ? { url: options.uri, ...options } : options
+
 class KeyvMongo {
   constructor (url, options) {
     url = url || {}
@@ -11,17 +14,13 @@ class KeyvMongo {
       url = { url }
     }
 
-    if (url.uri) {
-      url = Object.assign({ url: url.uri }, url)
-    }
-
     this.options = Object.assign(
       {
         url: 'mongodb://127.0.0.1:27017',
         collection: 'keyv'
       },
-      url,
-      options
+      withUrl(url),
+      withUrl(options)
     )
 
     const mongoOptions = Object.fromEntries(

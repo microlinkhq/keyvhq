@@ -12,17 +12,19 @@ npm install --save @keyvhq/core @keyvhq/mongo
 
 ## Requirements
 
-This adapter ships the [MongoDB Node.js driver 8](https://github.com/mongodb/node-mongodb-native/releases/tag/v8.0.0), which requires Node.js 22.24.0 or later. On an older Node.js, stay on `@keyvhq/mongo@~2.2`.
+This adapter ships the [MongoDB Node.js driver 8](https://github.com/mongodb/node-mongodb-native/releases/tag/v8.0.0), which requires Node.js 22.24.0 or later and MongoDB Server 4.4 or later. On an older Node.js or server, stay on `@keyvhq/mongo@~2.2`.
 
 Upgrading from 2.2:
 
 - Remove `useNewUrlParser` and `useUnifiedTopology` if you pass them: the driver now throws on both.
 - Any other option is handed to [`MongoClient`](https://mongodb.github.io/node-mongodb-native/8.0/interfaces/MongoClientOptions.html), so check yours against the driver release notes.
+- The driver no longer installs [`@aws-sdk/credential-providers`](https://www.npmjs.com/package/@aws-sdk/credential-providers) or [`socks`](https://www.npmjs.com/package/socks). Install the first if you use `MONGODB-AWS` authentication, and the second if you connect through a SOCKS5 proxy.
+- If you call the driver through `store.client` or `store.db`, use promises: callbacks are gone.
 - The stored documents and indexes are unchanged, so an existing collection needs no migration.
 
 ## Usage
 
-> **NOTE**: The mongo uses `url` instead of `uri` to provide the connection string details.
+> **NOTE**: Pass the connection string as the first argument or as the `url` option. `uri` is accepted as an alias.
 
 ```js
 const KeyvMongo = require('@keyvhq/mongo')
