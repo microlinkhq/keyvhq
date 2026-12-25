@@ -18,9 +18,9 @@ Upgrading from 2.2:
 
 - Remove `useNewUrlParser` and `useUnifiedTopology` if you pass them: the driver now throws on both.
 - Any other option is handed to [`MongoClient`](https://mongodb.github.io/node-mongodb-native/8.0/interfaces/MongoClientOptions.html), so check yours against the driver release notes.
-- The driver no longer installs [`@aws-sdk/credential-providers`](https://www.npmjs.com/package/@aws-sdk/credential-providers) or [`socks`](https://www.npmjs.com/package/socks). Install the first if you use `MONGODB-AWS` authentication, and the second if you connect through a SOCKS5 proxy.
+- The driver no longer installs [`@aws-sdk/credential-providers`](https://www.npmjs.com/package/@aws-sdk/credential-providers) or [`socks`](https://www.npmjs.com/package/socks). Install the first if you use `MONGODB-AWS` authentication, and the second if you connect through a SOCKS5 proxy. TypeScript projects also need `@types/node` installed.
 - With `MONGODB-AWS`, a username and password in the connection string now throw. Provide the credentials in a way the AWS SDK reads, such as environment variables.
-- If you call the driver through `store.client` or `store.db`, use promises: callbacks are gone.
+- If you call the driver through the adapter's `client`, `db` or `store` properties, use promises: callbacks are gone.
 - The stored documents and indexes are unchanged, so an existing collection needs no migration.
 
 ## Usage
