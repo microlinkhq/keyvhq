@@ -26,17 +26,25 @@ test('Collection option merges into default options if URL is passed', t => {
   })
 })
 
-const urlWithDatabase = database => {
-  const url = new URL(mongoURL)
-  url.pathname = database
-  return url.toString()
-}
+const urlWithDatabase = (database, url = mongoURL) =>
+  url.replace(/^([^/]+\/\/[^/?]+)\/?[^?]*/, `$1/${database}`)
 
 const selectedDatabase = async (...args) => {
   const store = new KeyvMongo(...args)
   await store.connect
   return store.db.databaseName
 }
+
+test('database is replaced in a multi-host connection string', t => {
+  t.is(
+    urlWithDatabase('db', 'mongodb://u:p@a:1,b:2/old?replicaSet=rs'),
+    'mongodb://u:p@a:1,b:2/db?replicaSet=rs'
+  )
+  t.is(
+    urlWithDatabase('db', 'mongodb://a:1,b:2?replicaSet=rs'),
+    'mongodb://a:1,b:2/db?replicaSet=rs'
+  )
+})
 
 test('`url` option connects', async t => {
   const url = urlWithDatabase('keyv-url-option')
