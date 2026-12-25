@@ -31,8 +31,7 @@
     "ttl"
   ],
   "dependencies": {
-    "mongodb": "~4.17.2",
-    "pify": "~5.0.0"
+    "mongodb": "~8.0.0"
   },
   "devDependencies": {
     "@keyvhq/core": "workspace:*",
@@ -43,7 +42,7 @@
     "typescript": "5"
   },
   "engines": {
-    "node": ">= 18"
+    "node": ">= 22.24.0"
   },
   "files": [
     "src"
