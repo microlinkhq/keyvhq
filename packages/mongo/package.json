@@ -31,7 +31,7 @@
     "ttl"
   ],
   "dependencies": {
-    "mongodb": "~4.17.2",
+    "mongodb": "~8.0.0",
     "pify": "~5.0.0"
   },
   "devDependencies": {
