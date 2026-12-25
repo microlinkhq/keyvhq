@@ -27,7 +27,7 @@ test('Collection option merges into default options if URL is passed', t => {
 })
 
 const urlWithDatabase = (database, url = mongoURL) =>
-  url.replace(/^([^/]+\/\/[^/?]+)\/?[^?]*/, `$1/${database}`)
+  url.replace(/^([^/]+\/\/[^/?]+)[^?]*/, `$1/${database}`)
 
 const selectedDatabase = async (...args) => {
   const store = new KeyvMongo(...args)
