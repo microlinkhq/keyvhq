@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.4.0](https://github.com/microlinkhq/keyv/compare/v2.3.4...v2.4.0) (2026-12-25)
+
+### Features
+
+* **mongo:** require mongodb 8 and Node.js 22.24 ([#306](https://github.com/microlinkhq/keyv/issues/306)) ([5c3af04](https://github.com/microlinkhq/keyv/commit/5c3af04bd91ec83747b4595717afba4bb9eb587b))
+
 ## [2.2.10](https://github.com/microlinkhq/keyv/compare/v2.2.9...v2.2.10) (2026-10-28)
 
 **Note:** Version bump only for package @keyvhq/mongo
